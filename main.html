@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Stardew Valley Fishing Simulator</title>
+  <link rel="stylesheet" href="fishing.css">
+  <script src="fishing.js"></script>
+</head>
+<body>
+  <div id="canvas-wrapper">
+    <canvas id="canvas" width="66" height="579"></canvas>
+  </div>
+  <div id="settings">
+    <label>
+      낚시레벨: <small title="Fishing level + food buff. Master enchantment adds 1 and cork bobber adds 3. Training rod sets this to at least 5."></small>
+      <input type="number" id="level" value="0">
+    </label>
+    <label>
+<label>
+    물고기 선택 (프리셋):
+    <select id="fish-preset">
+        <option value="custom">직접 입력 (Custom)</option>
+        <optgroup label="--- 바다 (Sea) ---">
+            <option value="pufferfish">복어 (80, 뜨는)</option>
+            <option value="anchovy">멸치 (30, 빠른)</option>
+            <option value="tuna">참치 (70, 잔잔한)</option>
+            <option value="sardine">정어리 (30, 빠른)</option>
+            <option value="mullet">숭어 (55, 잔잔한)</option>
+            <option value="herring">청어 (25, 빠른)</option>
+            <option value="eel">장어 (70, 잔잔한)</option>
+            <option value="octopus">문어 (95, 가라앉는)</option>
+            <option value="red-snapper">붉은 퉁돔 (40, 혼합)</option>
+            <option value="squid">오징어 (75, 가라앉는)</option>
+            <option value="sea-cucumber">해삼 (40, 가라앉는)</option>
+            <option value="super-sea-cucumber">슈퍼해삼 (80, 가라앉는)</option>
+            <option value="flounder">가자미 (50, 가라앉는)</option>
+            <option value="albコア">날개다랑어 (60, 혼합)</option>
+            <option value="halibut">넙치 (50, 가라앉는)</option>
+        </optgroup>
+        <optgroup label="--- 강 (River) ---">
+            <option value="bream">도미 (35, 잔잔한)</option>
+            <option value="smallmouth-bass">작은입우럭 (28, 혼합)</option>
+            <option value="rainbow-trout">무지개송어 (45, 혼합)</option>
+            <option value="salmon">연어 (50, 혼합)</option>
+            <option value="walleye">월아이 (45, 잔잔한)</option>
+            <option value="perch">농어 (35, 혼합)</option>
+            <option value="catfish">메기 (75, 혼합)</option>
+            <option value="pike">강꼬치고기 (60, 빠른)</option>
+            <option value="sunfish">선피쉬 (30, 혼합)</option>
+            <option value="tiger-trout">타이거 송어 (60, 빠른)</option>
+            <option value="shad">전어 (45, 잔잔한)</option>
+            <option value="lingcod">범노래미 (85, 혼합)</option>
+            <option value="dorado">만새기 (78, 혼합)</option>
+        </optgroup>
+        <optgroup label="--- 호수 (Lake) ---">
+            <option value="largemouth-bass">큰입우럭 (50, 혼합)</option>
+            <option value="carp">잉어 (15, 혼합)</option>
+            <option value="bullhead">눈동자개 (46, 잔잔한)</option>
+            <option value="sturgeon">철갑상어 (78, 혼합)</option>
+            <option value="midnight-carp">자정 잉어 (55, 혼합)</option>
+            <option value="chub">피라미 (35, 빠른)</option>
+        </optgroup>
+        <optgroup label="--- 특수 지역 ---">
+            <option value="ghostfish">귀신물고기 (50, 혼합)</option>
+            <option value="stonefish">쑥치 (65, 가라앉는)</option>
+            <option value="icepip">아이스핍 (85, 빠른)</option>
+            <option value="lava-eel">용암 장어 (90, 혼합)</option>
+            <option value="sandfish">도루묵 (65, 혼합)</option>
+            <option value="scorpion-carp">전갈 잉어 (90, 빠른)</option>
+            <option value="woodskip">숲고기 (50, 혼합)</option>
+            <option value="void-salmon">공허의 연어 (80, 혼합)</option>
+            <option value="slimejack">슬라임잭 (55, 빠른)</option>
+            <option value="lionfish">쏠배감펭 (50, 잔잔한)</option>
+            <option value="blue-discus">블루 디스커스 (60, 빠른)</option>
+            <option value="stingray">가오리 (80, 가라앉는)</option>
+        </optgroup>
+        <optgroup label="--- 야시장 (Night Market) ---">
+            <option value="midnight-squid">자정오징어 (55, 가라앉는)</option>
+            <option value="spookfish">통안어 (60, 빠른)</option>
+            <option value="blobfish">블롭피쉬 (75, 뜨는)</option>
+        </optgroup>
+        <optgroup label="--- 전설 (Legendary) ---">
+            <option value="crimsonfish">크림슨피쉬 (95, 혼합)</option>
+            <option value="angler">아귀 (85, 잔잔한)</option>
+            <option value="legend">전설의 물고기 (110, 혼합)</option>
+            <option value="glacierfish">빙하고기 (100, 혼합)</option>
+            <option value="mutant-carp">돌연변이 잉어 (80, 빠른)</option>
+        </optgroup>
+    </select>
+</label>	
+      난이도:
+      <small>(see <a href="https://stardewvalleywiki.com/Fish#Fish_Types">the wiki</a> for specific values)</small>
+      <input type="number" id="difficulty" value="30">
+    </label>
+    <label>
+      행동:
+      <select id="behavior">
+        <option value="mixed" selected>Mixed</option>
+        <option value="dart">Dart</option>
+        <option value="smooth">Smooth</option>
+        <option value="floater">Floater</option>
+        <option value="sinker">Sinker</option>
+      </select>
+    </label>
+    <label><input type="checkbox" id="treasure"> Spawn treasure chests (currently unimplemented)</label>
+    낚시 도구:
+    <ul class="input-list">
+      <label><input type="checkbox" id="trap-bobber"> 함정 찌</label>
+      <label><input type="checkbox" id="lead-bobber"> 무거운 찌</label>
+      <label><input type="checkbox" id="barbed-hook"> 가시 돋친 낚시바늘</label>
+      <label><input type="checkbox" id="treasure-hunter"> 보물 사냥꾼</label>
+    </ul>
+    <input type="button" id="start" value="Spawn Fish">
+    <p id="accuracy"></p>
+  </div>
+</body>
+</html>

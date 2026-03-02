@@ -1,0 +1,42 @@
+body {
+  font-family: sans-serif;
+}
+
+#canvas-wrapper {
+  float: left;
+  border: 1px solid gray;
+  margin: 0.5em;
+  padding: 1em;
+}
+
+[title] {
+  cursor: help;
+}
+
+label {
+  display: block;
+  margin-bottom: 0.5em;
+}
+
+input, select {
+  display: block;
+}
+
+input[type=number] {
+  width: 3.5em;
+}
+
+input[type=radio], input[type=checkbox] {
+  display: inline-block;
+}
+
+.input-list {
+  list-style-type: none;
+  margin: 0 0 0.5em;
+  padding: 0;
+}
+
+.input-list>label {
+  display: list-item;
+  margin: 0;
+}
